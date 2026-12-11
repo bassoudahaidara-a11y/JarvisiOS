@@ -1,0 +1,9 @@
+.DS_Store
+DerivedData/
+.build/
+*.xcuserstate
+xcuserdata/
+.env
+Secrets.swift
+*.p12
+*.mobileprovision

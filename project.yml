@@ -1,0 +1,30 @@
+name: Jarvis
+options:
+  bundleIdPrefix: com.bassouda
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Jarvis:
+    type: application
+    platform: iOS
+    sources:
+      - path: Jarvis
+    info:
+      path: Jarvis/Info.plist
+      properties:
+        CFBundleDisplayName: Jarvis
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: Jarvis utilise le microphone pour écouter vos demandes.
+        NSSpeechRecognitionUsageDescription: Jarvis utilise la reconnaissance vocale pour comprendre vos demandes.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bassouda.jarvis.ios
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
