@@ -11,7 +11,7 @@ final class ReminderService {
   } else if settings.authorizationStatus == .denied {
    throw NSError(domain:"JarvisReminder",code:2,userInfo:[NSLocalizedDescriptionKey:"Active les notifications de Jarvis dans Réglages iOS."])
   }
-  let content=UNMutableNotificationContent();content.title=title;content.body=body;sound = .default
+  let content=UNMutableNotificationContent();content.title=title;content.body=body;content.sound = .default
   let trigger=UNTimeIntervalNotificationTrigger(timeInterval:max(5,seconds),repeats:false)
   try await center.add(UNNotificationRequest(identifier:UUID().uuidString,content:content,trigger:trigger))
  }

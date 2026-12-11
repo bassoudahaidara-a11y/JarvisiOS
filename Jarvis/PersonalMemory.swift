@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 struct PersonalMemory: Codable, Identifiable {
  var id: UUID = UUID()
