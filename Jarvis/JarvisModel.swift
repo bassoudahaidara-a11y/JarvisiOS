@@ -7,11 +7,11 @@ import SwiftUI
  @Published var modelName=UserDefaults.standard.string(forKey:"jarvis.model") ?? "openai/gpt-oss-120b"{didSet{UserDefaults.standard.set(modelName,forKey:"jarvis.model")}}
  @Published var voiceLanguage="fr-FR";@Published var speakReplies=true;@Published var isListening=false;@Published var isOnline=false;@Published var showSettings=false
  @Published var memory=PersonalMemoryStore();@Published var tutor=OfflineTutor()
- private let api=APIClient();private let speech=SpeechManager();private let offline=OfflineEngine()
+ private let api=APIClient();private let speech=SpeechManager();private let offline=OfflineEngine();private let reminders=ReminderService()
  func send(_ raw:String) async {
   let text=raw.trimmingCharacters(in:.whitespacesAndNewlines);guard !text.isEmpty else{return}
   messages.append(ChatMessage(role:.user,text:text));let lower=text.lowercased();var local:String?=nil
-  if lower.contains("exercice") || lower.contains("interroge-moi"){local=tutor.next()}
+  if lower.contains("rappelle-moi") || lower.contains("rappel dans"){if let parsed=ReminderService.parse(text){do{try await reminders.schedule(title:"Rappel Jarvis",body:parsed.1,after:parsed.0);local="D’accord. Je te rappellerai : "+parsed.1}catch{local="Je n’ai pas pu programmer le rappel. Vérifie les notifications dans Réglages iOS."}}else{local="Précise le délai, par exemple : rappelle-moi dans 15 minutes de réviser."}} else if lower.contains("exercice") || lower.contains("interroge-moi"){local=tutor.next()}
   else if let result=tutor.respond(text){local=result}
   else if lower.contains("mémorise") || lower.contains("souviens-toi") || lower.contains("retiens"){
    let cleaned=text.replacingOccurrences(of:"mémorise",with:"",options:.caseInsensitive).replacingOccurrences(of:"souviens-toi",with:"",options:.caseInsensitive).replacingOccurrences(of:"retiens",with:"",options:.caseInsensitive).trimmingCharacters(in:.whitespacesAndNewlines);local=memory.add(cleaned)
